@@ -31,6 +31,8 @@ import java.util.List;
 import lineageos.providers.LineageSettings;
 
 import com.lightning.thunderbolt.preferences.SecureSettingListPreference;
+import com.lightning.thunderbolt.preferences.SystemSettingListPreference;
+import com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference;
 import com.lightning.thunderbolt.utils.DeviceUtils;
 import com.lightning.thunderbolt.utils.SystemUtils;
 
@@ -42,7 +44,8 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
 
     private static final String QS_BRIGHTNESS_CATEGORY = "ax_qs_sliders_category";
 
-    private static final String KEY_AX_QS_PANEL_MODE = "ax_qs_panel_mode";
+    private static final String KEY_QS_MODULER_ENABLED = "qs_mist_enabled";
+    private static final String KEY_QS_SPLIT_SHADE = "qs_split_shade";
     private static final String KEY_AX_QS_QUICK_PANEL_ON_LEFT = "ax_qs_quick_panel_on_left";
     private static final String KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE = "ax_qs_brightness_vertical_slider_style";
     private static final String KEY_AX_QS_VOLUME_SLIDER_STYLE = "ax_qs_volume_vertical_slider_style";
@@ -55,7 +58,8 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
     private static final String KEY_SHOW_AUTO_BRIGHTNESS = "qs_show_auto_brightness";
     private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
 
-    private SecureSettingListPreference mQsPanelMode;
+    private SystemSettingSwitchPreference mModulerQsEnabled;
+    private SystemSettingListPreference mQsPanelMode;
     private SecureSettingListPreference mQsQuickPanelOnLeft;
     private SecureSettingListPreference mQsBrightnessSliderStyle;
     private SecureSettingListPreference mQsVolumeSliderStyle;
@@ -78,7 +82,12 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
 
         final PreferenceCategory brightnessCategory = findPreference(QS_BRIGHTNESS_CATEGORY);
 
-        mQsPanelMode = findPreference(KEY_AX_QS_PANEL_MODE);
+        mModulerQsEnabled = findPreference(KEY_QS_MODULER_ENABLED);
+        if (mModulerQsEnabled != null) {
+            mModulerQsEnabled.setOnPreferenceChangeListener(this);
+        }
+
+        mQsPanelMode = findPreference(KEY_QS_SPLIT_SHADE);
         if (mQsPanelMode != null) {
             mQsPanelMode.setOnPreferenceChangeListener(this);
         }
@@ -146,9 +155,9 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
 
     private void updateQuickPanelOnLeftState() {
         if (mQsQuickPanelOnLeft != null) {
-            int panelMode = Settings.Secure.getIntForUser(
+            int panelMode = Settings.System.getIntForUser(
                     getContext().getContentResolver(),
-                    "ax_qs_panel_mode", 0, UserHandle.USER_CURRENT);
+                    KEY_QS_SPLIT_SHADE, 0, UserHandle.USER_CURRENT);
             mQsQuickPanelOnLeft.setEnabled(panelMode == 1);
         }
     }
@@ -163,6 +172,9 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
                 mBrightnessSliderHaptic.setEnabled(value > 0);
             if (mShowAutoBrightness != null)
                 mShowAutoBrightness.setEnabled(value > 0);
+            return true;
+        } else if (preference == mModulerQsEnabled) {
+            SystemUtils.showSystemUiRestartDialog(getActivity());
             return true;
         } else if (preference == mQsPanelMode) {
             int mode = Integer.parseInt((String) newValue);

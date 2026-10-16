@@ -1857,6 +1857,11 @@
     <string name="qs_settings_category">QS Settings</string>
     <string name="ax_qs_panel_customisations_title">Panel Customisations</string>
     <string name="ax_qs_panel_customisations_summary">Customize the Quick Settings panel</string>
+    <string name="moduler_qs_enabled_title">Moduler Quick Settings</string>
+    <string name="moduler_qs_enabled_summary">Use the separate Quick Settings layout. Requires a SystemUI restart.</string>
+    <string name="qs_split_shade_title">Panel Mode</string>
+    <string name="qs_split_shade_together">Together</string>
+    <string name="qs_split_shade_separate">Separate</string>
     <string name="ax_qs_panel_category">Panel</string>
     <string name="ax_qs_panel_mode_title">Panel Mode</string>
     <string name="ax_qs_panel_mode_summary">Choose between unified shade or separate Quick Settings and notification panels</string>

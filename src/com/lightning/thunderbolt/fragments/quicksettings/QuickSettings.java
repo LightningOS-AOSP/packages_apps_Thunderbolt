@@ -43,7 +43,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     private static final String QS_BRIGHTNESS_CATEGORY = "ax_qs_sliders_category";
 
-    private static final String KEY_AX_QS_PANEL_MODE = "ax_qs_panel_mode";
+    private static final String KEY_QS_SPLIT_SHADE = "qs_split_shade";
     private static final String KEY_AX_QS_QUICK_PANEL_ON_LEFT = "ax_qs_quick_panel_on_left";
     private static final String KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE = "ax_qs_brightness_vertical_slider_style";
     private static final String KEY_AX_QS_VOLUME_SLIDER_STYLE = "ax_qs_volume_vertical_slider_style";
@@ -58,7 +58,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
     private static final String KEY_QS_STOCK_MEDIA_PLAYER = "qs_stock_media_player";
 
-    private SecureSettingListPreference mQsPanelMode;
+    private SystemSettingListPreference mQsPanelMode;
     private SecureSettingListPreference mQsQuickPanelOnLeft;
     private SecureSettingListPreference mQsBrightnessSliderStyle;
     private SecureSettingListPreference mQsVolumeSliderStyle;
@@ -83,7 +83,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
         final PreferenceCategory brightnessCategory = findPreference(QS_BRIGHTNESS_CATEGORY);
 
-        mQsPanelMode = findPreference(KEY_AX_QS_PANEL_MODE);
+        mQsPanelMode = findPreference(KEY_QS_SPLIT_SHADE);
         if (mQsPanelMode != null) {
             mQsPanelMode.setOnPreferenceChangeListener(this);
         }
@@ -154,9 +154,9 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     private void updateQuickPanelOnLeftState() {
         if (mQsQuickPanelOnLeft != null) {
-            int panelMode = Settings.Secure.getIntForUser(
+            int panelMode = Settings.System.getIntForUser(
                     getContext().getContentResolver(),
-                    "ax_qs_panel_mode", 0, UserHandle.USER_CURRENT);
+                    KEY_QS_SPLIT_SHADE, 0, UserHandle.USER_CURRENT);
             mQsQuickPanelOnLeft.setEnabled(panelMode == 1);
         }
     }
