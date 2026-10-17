@@ -130,10 +130,48 @@
         android:key="ax_qs_sliders_category"
         android:title="@string/ax_qs_sliders_category">
 
+        <com.lightning.thunderbolt.preferences.SecureSettingListPreference
+            android:key="ax_qs_tile_style"
+            android:title="@string/ax_qs_tile_shape_title"
+            android:summary="%s"
+            android:entries="@array/ax_qs_tile_shape_entries"
+            android:entryValues="@array/ax_qs_tile_shape_values"
+            android:defaultValue="0" />
+
         <com.lightning.thunderbolt.preferences.QSTileIconShapePreference
             android:key="qs_tile_icon_shape"
             android:title="@string/qs_tile_icon_shape_title"
             android:summary="@string/qs_tile_icon_shape_summary" />
+
+        <com.lightning.thunderbolt.preferences.SecureSettingSeekBarPreference
+            android:key="ax_qs_tile_gap"
+            android:title="@string/ax_qs_tile_gap_title"
+            android:summary="@string/ax_qs_tile_gap_summary"
+            android:defaultValue="20"
+            android:max="28"
+            settings:min="8"
+            settings:units="dp"
+            settings:interval="1" />
+
+        <com.lightning.thunderbolt.preferences.SecureSettingSeekBarPreference
+            android:key="ax_qs_side_padding"
+            android:title="@string/ax_qs_side_padding_title"
+            android:summary="@string/ax_qs_side_padding_summary"
+            android:defaultValue="24"
+            android:max="40"
+            settings:min="8"
+            settings:units="dp"
+            settings:interval="1" />
+
+        <com.lightning.thunderbolt.preferences.SecureSettingSeekBarPreference
+            android:key="ax_qs_top_padding"
+            android:title="@string/ax_qs_top_padding_title"
+            android:summary="@string/ax_qs_top_padding_summary"
+            android:defaultValue="8"
+            android:max="32"
+            settings:min="0"
+            settings:units="dp"
+            settings:interval="1" />
 
         <com.lightning.thunderbolt.preferences.SecureSettingListPreference
             android:key="ax_qs_brightness_vertical_slider_style"

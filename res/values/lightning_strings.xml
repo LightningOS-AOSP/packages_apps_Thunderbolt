@@ -1893,6 +1893,17 @@
     <string name="ax_qqs_volume_vertical_slider_style_title">QQS Volume Slider Style</string>
     <string name="ax_qs_slider_style_m3">Material 3 Expressive</string>
     <string name="ax_qs_slider_style_platform">Platform</string>
+    <string name="ax_qs_slider_style_rounded_square">Rounded square</string>
+    <string name="ax_qs_tile_shape_title">Tile shape</string>
+    <string name="ax_qs_tile_shape_pill">Pill</string>
+    <string name="ax_qs_tile_shape_rounded_square">Rounded square</string>
+    <string name="ax_qs_tile_shape_dynamic">Dynamic (pill when active)</string>
+    <string name="ax_qs_tile_gap_title">Tile gap</string>
+    <string name="ax_qs_tile_gap_summary">Space between tiles and controls</string>
+    <string name="ax_qs_side_padding_title">Side padding</string>
+    <string name="ax_qs_side_padding_summary">Space between panel contents and screen edges</string>
+    <string name="ax_qs_top_padding_title">Top spacing</string>
+    <string name="ax_qs_top_padding_summary">Space below the clock and status icons</string>
     <string name="qs_tile_icon_shape_title">QS tile icon shape</string>
     <string name="qs_tile_icon_shape_summary">Shape used behind quick settings tile icons</string>
 

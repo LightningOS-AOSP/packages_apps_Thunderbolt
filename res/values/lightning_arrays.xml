@@ -1655,11 +1655,26 @@
     <string-array name="ax_qs_slider_style_entries">
         <item>@string/ax_qs_slider_style_m3</item>
         <item>@string/ax_qs_slider_style_platform</item>
+        <item>@string/ax_qs_slider_style_rounded_square</item>
     </string-array>
 
     <string-array name="ax_qs_slider_style_values" translatable="false">
         <item>0</item>
         <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <!-- Moduler QS Tile Shapes -->
+    <string-array name="ax_qs_tile_shape_entries">
+        <item>@string/ax_qs_tile_shape_pill</item>
+        <item>@string/ax_qs_tile_shape_rounded_square</item>
+        <item>@string/ax_qs_tile_shape_dynamic</item>
+    </string-array>
+
+    <string-array name="ax_qs_tile_shape_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
     <string name="lightning_disabled">Disabled</string>
 </resources>
