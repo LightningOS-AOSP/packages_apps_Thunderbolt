@@ -43,8 +43,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     private static final String QS_BRIGHTNESS_CATEGORY = "ax_qs_sliders_category";
 
-    private static final String KEY_QS_SPLIT_SHADE = "qs_split_shade";
-    private static final String KEY_AX_QS_QUICK_PANEL_ON_LEFT = "ax_qs_quick_panel_on_left";
     private static final String KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE = "ax_qs_brightness_vertical_slider_style";
     private static final String KEY_AX_QS_VOLUME_SLIDER_STYLE = "ax_qs_volume_vertical_slider_style";
     private static final String KEY_QS_RESET_LAYOUT = "qs_reset_layout";
@@ -58,8 +56,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
     private static final String KEY_QS_STOCK_MEDIA_PLAYER = "qs_stock_media_player";
 
-    private SystemSettingListPreference mQsPanelMode;
-    private SecureSettingListPreference mQsQuickPanelOnLeft;
     private SecureSettingListPreference mQsBrightnessSliderStyle;
     private SecureSettingListPreference mQsVolumeSliderStyle;
     private Preference mQsResetLayout;
@@ -82,14 +78,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         final ContentResolver resolver = context.getContentResolver();
 
         final PreferenceCategory brightnessCategory = findPreference(QS_BRIGHTNESS_CATEGORY);
-
-        mQsPanelMode = findPreference(KEY_QS_SPLIT_SHADE);
-        if (mQsPanelMode != null) {
-            mQsPanelMode.setOnPreferenceChangeListener(this);
-        }
-
-        mQsQuickPanelOnLeft = findPreference(KEY_AX_QS_QUICK_PANEL_ON_LEFT);
-        updateQuickPanelOnLeftState();
 
         mQsBrightnessSliderStyle = findPreference(KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE);
         if (mQsBrightnessSliderStyle != null) {
@@ -152,15 +140,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         }
     }
 
-    private void updateQuickPanelOnLeftState() {
-        if (mQsQuickPanelOnLeft != null) {
-            int panelMode = Settings.System.getIntForUser(
-                    getContext().getContentResolver(),
-                    KEY_QS_SPLIT_SHADE, 0, UserHandle.USER_CURRENT);
-            mQsQuickPanelOnLeft.setEnabled(panelMode == 1);
-        }
-    }
-
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mShowBrightnessSlider) {
@@ -170,12 +149,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
                 mBrightnessSliderHaptic.setEnabled(value > 0);
             if (mShowAutoBrightness != null)
                 mShowAutoBrightness.setEnabled(value > 0);
-            return true;
-        } else if (preference == mQsPanelMode) {
-            int mode = Integer.parseInt((String) newValue);
-            if (mQsQuickPanelOnLeft != null) {
-                mQsQuickPanelOnLeft.setEnabled(mode == 1);
-            }
             return true;
         } else if (preference == mQsBrightnessSliderStyle) {
             int val = Integer.parseInt((String) newValue);

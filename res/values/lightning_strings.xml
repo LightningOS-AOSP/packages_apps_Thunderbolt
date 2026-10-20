@@ -1863,10 +1863,6 @@
     <string name="qs_split_shade_together">Together</string>
     <string name="qs_split_shade_separate">Separate</string>
     <string name="ax_qs_panel_category">Panel</string>
-    <string name="ax_qs_panel_mode_title">Panel Mode</string>
-    <string name="ax_qs_panel_mode_summary">Choose between unified shade or separate Quick Settings and notification panels</string>
-    <string name="ax_qs_panel_mode_together">Together</string>
-    <string name="ax_qs_panel_mode_separate">Separate</string>
     <string name="ax_qs_quick_panel_on_left_title">Quick Settings Side</string>
     <string name="ax_qs_quick_panel_on_left_summary">Choose which side pulls down Quick Settings in separate mode</string>
     <string name="ax_qs_quick_panel_right">Right</string>
