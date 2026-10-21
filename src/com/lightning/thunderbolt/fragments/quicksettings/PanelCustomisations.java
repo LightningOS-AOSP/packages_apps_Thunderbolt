@@ -135,7 +135,7 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
             if (mBrightnessSliderHaptic != null) {
                 if (DeviceUtils.hasVibrator(context)) {
                     mBrightnessSliderHaptic.setOnPreferenceChangeListener(this);
-                    mBrightnessSliderHaptic.setEnabled(showSlider);
+                    mBrightnessSliderHaptic.setEnabled(showSlider || isModulerQsEnabled());
                 } else if (brightnessCategory != null) {
                     brightnessCategory.removePreference(mBrightnessSliderHaptic);
                 }
@@ -162,6 +162,12 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
         }
     }
 
+    private boolean isModulerQsEnabled() {
+        return Settings.System.getIntForUser(
+                getContext().getContentResolver(),
+                KEY_QS_MODULER_ENABLED, 0, UserHandle.USER_CURRENT) == 1;
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mShowBrightnessSlider) {
@@ -169,11 +175,18 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
             if (mBrightnessSliderPosition != null)
                 mBrightnessSliderPosition.setEnabled(value > 0);
             if (mBrightnessSliderHaptic != null)
-                mBrightnessSliderHaptic.setEnabled(value > 0);
+                mBrightnessSliderHaptic.setEnabled(value > 0 || isModulerQsEnabled());
             if (mShowAutoBrightness != null)
                 mShowAutoBrightness.setEnabled(value > 0);
             return true;
         } else if (preference == mModulerQsEnabled) {
+            if (mBrightnessSliderHaptic != null) {
+                boolean showSlider = LineageSettings.Secure.getIntForUser(
+                        getContext().getContentResolver(),
+                        LineageSettings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1,
+                        UserHandle.USER_CURRENT) > 0;
+                mBrightnessSliderHaptic.setEnabled(showSlider || (Boolean) newValue);
+            }
             SystemUtils.showSystemUiRestartDialog(getActivity());
             return true;
         } else if (preference == mQsPanelMode) {

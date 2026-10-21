@@ -47,6 +47,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_AX_QS_VOLUME_SLIDER_STYLE = "ax_qs_volume_vertical_slider_style";
     private static final String KEY_QS_RESET_LAYOUT = "qs_reset_layout";
 
+    private static final String KEY_QS_MODULER_ENABLED = "qs_mist_enabled";
     private static final String KEY_BRIGHTNESS_SLIDER_HAPTIC = "qs_brightness_slider_haptic";
     private static final String KEY_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
     private static final String KEY_COMPACT_MEDIA_PLAYER_ENABLED = "qs_compact_media_player_mode";
@@ -114,7 +115,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             if (mBrightnessSliderHaptic != null) {
                 if (DeviceUtils.hasVibrator(context)) {
                     mBrightnessSliderHaptic.setOnPreferenceChangeListener(this);
-                    mBrightnessSliderHaptic.setEnabled(showSlider);
+                    mBrightnessSliderHaptic.setEnabled(showSlider || isModulerQsEnabled());
                 } else if (brightnessCategory != null) {
                     brightnessCategory.removePreference(mBrightnessSliderHaptic);
                 }
@@ -140,13 +141,19 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         }
     }
 
+    private boolean isModulerQsEnabled() {
+        return Settings.System.getIntForUser(
+                getContext().getContentResolver(),
+                KEY_QS_MODULER_ENABLED, 0, UserHandle.USER_CURRENT) == 1;
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mShowBrightnessSlider) {
             int value = Integer.parseInt((String) newValue);
             mBrightnessSliderPosition.setEnabled(value > 0);
             if (mBrightnessSliderHaptic != null)
-                mBrightnessSliderHaptic.setEnabled(value > 0);
+                mBrightnessSliderHaptic.setEnabled(value > 0 || isModulerQsEnabled());
             if (mShowAutoBrightness != null)
                 mShowAutoBrightness.setEnabled(value > 0);
             return true;
