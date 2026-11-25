@@ -46,6 +46,8 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
     private static final String KEY_AX_QS_QUICK_PANEL_ON_LEFT = "ax_qs_quick_panel_on_left";
     private static final String KEY_AX_QS_BRIGHTNESS_SLIDER_STYLE = "ax_qs_brightness_vertical_slider_style";
     private static final String KEY_AX_QS_VOLUME_SLIDER_STYLE = "ax_qs_volume_vertical_slider_style";
+    private static final String KEY_AX_QQS_BRIGHTNESS_SLIDER_STYLE = "ax_qqs_brightness_vertical_slider_style";
+    private static final String KEY_AX_QQS_VOLUME_SLIDER_STYLE = "ax_qqs_volume_vertical_slider_style";
     private static final String KEY_QS_RESET_LAYOUT = "qs_reset_layout";
 
     private static final String KEY_BRIGHTNESS_SLIDER_HAPTIC = "qs_brightness_slider_haptic";
@@ -57,6 +59,8 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
     private SecureSettingListPreference mQsQuickPanelOnLeft;
     private SecureSettingListPreference mQsBrightnessSliderStyle;
     private SecureSettingListPreference mQsVolumeSliderStyle;
+    private SecureSettingListPreference mQqsBrightnessSliderStyle;
+    private SecureSettingListPreference mQqsVolumeSliderStyle;
     private Preference mQsResetLayout;
 
     private ListPreference mBrightnessSliderPosition;
@@ -90,6 +94,16 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
         mQsVolumeSliderStyle = findPreference(KEY_AX_QS_VOLUME_SLIDER_STYLE);
         if (mQsVolumeSliderStyle != null) {
             mQsVolumeSliderStyle.setOnPreferenceChangeListener(this);
+        }
+
+        mQqsBrightnessSliderStyle = findPreference(KEY_AX_QQS_BRIGHTNESS_SLIDER_STYLE);
+        if (mQqsBrightnessSliderStyle != null) {
+            mQqsBrightnessSliderStyle.setOnPreferenceChangeListener(this);
+        }
+
+        mQqsVolumeSliderStyle = findPreference(KEY_AX_QQS_VOLUME_SLIDER_STYLE);
+        if (mQqsVolumeSliderStyle != null) {
+            mQqsVolumeSliderStyle.setOnPreferenceChangeListener(this);
         }
 
         mQsResetLayout = findPreference(KEY_QS_RESET_LAYOUT);
@@ -165,6 +179,16 @@ public class PanelCustomisations extends SettingsPreferenceFragment implements
             int val = Integer.parseInt((String) newValue);
             Settings.Secure.putIntForUser(getContext().getContentResolver(),
                     "ax_qs_volume_vertical_slider_style", val, UserHandle.USER_CURRENT);
+            return true;
+        } else if (preference == mQqsBrightnessSliderStyle) {
+            int val = Integer.parseInt((String) newValue);
+            Settings.Secure.putIntForUser(getContext().getContentResolver(),
+                    "ax_qqs_brightness_vertical_slider_style", val, UserHandle.USER_CURRENT);
+            return true;
+        } else if (preference == mQqsVolumeSliderStyle) {
+            int val = Integer.parseInt((String) newValue);
+            Settings.Secure.putIntForUser(getContext().getContentResolver(),
+                    "ax_qqs_volume_vertical_slider_style", val, UserHandle.USER_CURRENT);
             return true;
         } else if (preference == mBrightnessSliderHaptic) {
             SystemUtils.showSystemUiRestartDialog(getActivity());

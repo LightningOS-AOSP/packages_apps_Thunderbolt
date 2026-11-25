@@ -1815,6 +1815,7 @@
     <string name="status_bar_dynamic_island_summary">Configure the island and choose which features can appear</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
+    <string name="dynamic_island_master_summary">Master switch for all Dynamic Island chips</string>
     <string name="dynamic_island_features_title">Features</string>
     <string name="dynamic_island_media_controls_title">Media controls</string>
     <string name="dynamic_island_media_controls_summary">Show playback controls and artwork in the island</string>
@@ -1878,13 +1879,17 @@
     <string name="ax_qs_show_tile_labels_title">Show Tile Labels</string>
     <string name="ax_qs_show_tile_labels_summary">Display text labels beneath quick settings tiles</string>
     <string name="ax_qs_show_weather_title">Show Weather</string>
-    <string name="ax_qs_show_weather_summary">Display weather information in the Quick Settings header</string>
+    <string name="ax_qs_show_weather_summary">Display weather information in the Quick Settings header (requires OmniJaws to be installed and enabled)</string>
 
     <string name="ax_qs_sliders_category">Sliders</string>
     <string name="ax_qs_brightness_vertical_slider_style_title">Brightness Slider Style</string>
     <string name="ax_qs_volume_vertical_slider_style_title">Volume Slider Style</string>
+    <string name="ax_qqs_brightness_vertical_slider_style_title">QQS Brightness Slider Style</string>
+    <string name="ax_qqs_volume_vertical_slider_style_title">QQS Volume Slider Style</string>
     <string name="ax_qs_slider_style_m3">Material 3 Expressive</string>
     <string name="ax_qs_slider_style_platform">Platform</string>
+    <string name="qs_tile_icon_shape_title">QS tile icon shape</string>
+    <string name="qs_tile_icon_shape_summary">Shape used behind quick settings tile icons</string>
 
     <string name="ax_qs_appearance_category">Appearance</string>
     <string name="ax_qs_blur_radius_title">QS Blur Radius</string>

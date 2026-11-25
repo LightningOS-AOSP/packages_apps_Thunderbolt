@@ -58,6 +58,22 @@
             android:max="4"
             settings:interval="1"
             android:defaultValue="4" />
+
+        <com.lightning.thunderbolt.preferences.SecureSettingListPreference
+            android:key="ax_qqs_brightness_vertical_slider_style"
+            android:title="@string/ax_qqs_brightness_vertical_slider_style_title"
+            android:summary="%s"
+            android:entries="@array/ax_qs_slider_style_entries"
+            android:entryValues="@array/ax_qs_slider_style_values"
+            android:defaultValue="0" />
+
+        <com.lightning.thunderbolt.preferences.SecureSettingListPreference
+            android:key="ax_qqs_volume_vertical_slider_style"
+            android:title="@string/ax_qqs_volume_vertical_slider_style_title"
+            android:summary="%s"
+            android:entries="@array/ax_qs_slider_style_entries"
+            android:entryValues="@array/ax_qs_slider_style_values"
+            android:defaultValue="0" />
     </PreferenceCategory>
 
     <!-- Full Quick Settings (QS) -->
@@ -106,6 +122,11 @@
     <PreferenceCategory
         android:key="ax_qs_sliders_category"
         android:title="@string/ax_qs_sliders_category">
+
+        <com.lightning.thunderbolt.preferences.QSTileIconShapePreference
+            android:key="qs_tile_icon_shape"
+            android:title="@string/qs_tile_icon_shape_title"
+            android:summary="@string/qs_tile_icon_shape_summary" />
 
         <com.lightning.thunderbolt.preferences.SecureSettingListPreference
             android:key="ax_qs_brightness_vertical_slider_style"

@@ -144,9 +144,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
         }
 
         mDynamicIsland = findPreference(DYNAMIC_ISLAND);
-        if (mDynamicIsland != null) {
-            mDynamicIsland.setVisible(DeviceUtils.hasCenteredCutout(context));
-        }
 
         mQuickPulldown =
                 (LineageSystemSettingListPreference) findPreference(QUICK_PULLDOWN);
@@ -578,10 +575,6 @@ public class StatusBar extends SettingsPreferenceFragment implements
                     if (!TelephonyUtils.isVoiceCapable(context)) {
                         keys.add(CARRIER_NAME);
                         keys.add(CUSTOM_CARRIER_LABEL);
-                    }
-
-                    if (!DeviceUtils.hasCenteredCutout(context)) {
-                        keys.add(DYNAMIC_ISLAND);
                     }
 
                     return keys;

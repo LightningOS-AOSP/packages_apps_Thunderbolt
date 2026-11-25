@@ -9,7 +9,7 @@
     android:title="@string/power_menu_title">
 
 
-    <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
+    <lineageos.preference.LineageSecureSettingSwitchPreference
         android:key="advanced_reboot"
         android:title="@string/global_actions_advanced_reboot_title"
         android:summary="@string/global_actions_advanced_reboot_summary"
