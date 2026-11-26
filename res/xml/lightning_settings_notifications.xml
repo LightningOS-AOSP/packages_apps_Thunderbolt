@@ -18,7 +18,7 @@
             android:key="notification_cooldown_enabled"
             android:title="@string/lightning_notifications_cooldown_title"
             android:summary="@string/lightning_notifications_cooldown_summary"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
 
         <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="notification_row_transparency"
@@ -41,7 +41,7 @@
             android:key="lock_screen_allow_private_notifications"
             android:title="@string/lightning_notifications_private_title"
             android:summary="@string/lightning_notifications_private_summary"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
             android:key="lock_screen_show_only_unseen_notifications"
@@ -58,13 +58,13 @@
             android:key="notification_history_enabled"
             android:title="@string/lightning_notifications_history_title"
             android:summary="@string/lightning_notifications_history_summary"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
         <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
             android:key="notification_bubbles"
             android:title="@string/lightning_notifications_bubbles_title"
             android:summary="@string/lightning_notifications_bubbles_summary"
-            android:defaultValue="true" />
+            android:defaultValue="false" />
 
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 

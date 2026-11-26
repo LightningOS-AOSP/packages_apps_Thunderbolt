@@ -88,14 +88,6 @@
             android:fragment="com.lightning.thunderbolt.fragments.themes.UdfpsAnimation"
             android:icon="@drawable/ic_tv_sub_th_udfps" />
 
-        <!-- Lightning Fluid Animation -->
-        <com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
-            android:key="lightning_fluid_animation_enabled"
-            android:title="@string/lightning_fluid_animation_title"
-            android:summary="@string/lightning_fluid_animation_summary"
-            android:defaultValue="false"
-            android:icon="@drawable/ic_tv_sub_th_fluid" />
-
     </PreferenceCategory>
 
 

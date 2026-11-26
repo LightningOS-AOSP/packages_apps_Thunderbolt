@@ -88,13 +88,6 @@
 
 
 
-        <com.lightning.thunderbolt.preferences.GlobalSettingSwitchPreference
-            android:key="no_storage_restrict"
-            android:title="@string/no_storage_restrict_title"
-            android:summary="@string/no_storage_restrict_summary"
-            android:defaultValue="false"
-            android:icon="@drawable/ic_tv_sub_mi_storage" />
-
 
         <!--<com.lightning.thunderbolt.preferences.SystemSettingSwitchPreference
             android:key="block_wallpaper_dimming"

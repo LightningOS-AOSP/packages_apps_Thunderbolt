@@ -39,14 +39,12 @@ public class LockScreen extends SettingsPreferenceFragment implements
     private static final String KEY_FP_ERROR = "fp_error_vibrate";
     private static final String KEY_FP_SUCCESS = "fp_success_vibrate";
     private static final String KEY_RIPPLE_EFFECT = "enable_ripple_effect";
-    private static final String KEY_SMARTSPACE = "lockscreen_smartspace_enabled";
     private static final String KEY_WEATHER = "lockscreen_weather_enabled";
     private static final String LOCKSCREEN_GESTURES_CATEGORY = "lockscreen_gestures_category";
 
     private Preference mRippleEffect;
     private SwitchPreferenceCompat mFpErrorVib;
     private SwitchPreferenceCompat mFpSuccessVib;
-    private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
 
     @Override
@@ -72,9 +70,6 @@ public class LockScreen extends SettingsPreferenceFragment implements
             gestCategory.removePreference(mFpErrorVib);
         }
 
-        mSmartspace = findPreference(KEY_SMARTSPACE);
-        mSmartspace.setOnPreferenceChangeListener(this);
-
         mWeather = findPreference(KEY_WEATHER);
         mWeather.setOnPreferenceChangeListener(this);
 
@@ -83,11 +78,7 @@ public class LockScreen extends SettingsPreferenceFragment implements
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (preference == mSmartspace) {
-            updateWeatherSettings();
-            SystemUtils.showSystemUiRestartDialog(getContext());
-            return true;
-        } else if (preference == mWeather) {
+        if (preference == mWeather) {
             SystemUtils.showSystemUiRestartDialog(getContext());
             return true;
         }
@@ -96,8 +87,8 @@ public class LockScreen extends SettingsPreferenceFragment implements
 
     private void updateWeatherSettings() {
         boolean weatherEnabled = OmniJawsClient.get().isOmniJawsEnabled(getContext());
-        mWeather.setEnabled(!mSmartspace.isChecked() && weatherEnabled);
-        mWeather.setSummary(!mSmartspace.isChecked() && weatherEnabled
+        mWeather.setEnabled(weatherEnabled);
+        mWeather.setSummary(weatherEnabled
                 ? R.string.lockscreen_weather_summary
                 : R.string.lockscreen_weather_enabled_info);
     }

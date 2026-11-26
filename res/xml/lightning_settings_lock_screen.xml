@@ -61,7 +61,7 @@
             android:key="doze_always_on_wallpaper_enabled"
             android:title="@string/lightning_doze_always_on_wallpaper_title"
             android:summary="@string/doze_always_on_wallpaper_summary"
-            android:defaultValue="@*android:bool/config_dozeSupportsAodWallpaper"
+            android:defaultValue="false"
             android:icon="@drawable/ic_tv_sub_ls_ambient" />
 
         <!-- Charging stats -->
@@ -104,14 +104,6 @@
     <PreferenceCategory
         android:key="lockscreen_weather_category"
         android:title="@string/lockscreen_weather_category">
-
-        <!-- Smartspace -->
-        <com.lightning.thunderbolt.preferences.SecureSettingSwitchPreference
-            android:key="lockscreen_smartspace_enabled"
-            android:title="@string/lockscreen_smartspace_title"
-            android:summary="@string/lockscreen_smartspace_summary"
-            android:defaultValue="true"
-            android:icon="@drawable/ic_tv_sub_ls_smartspace" />
 
         <Preference
             android:title="@string/weather_settings_title"
