@@ -115,7 +115,7 @@ class QSTileIconShapePreference @JvmOverloads constructor(
     }
 
     private fun createPreviewDrawable(shapeKey: String): Drawable {
-        val pathData = QSTileIconShapes.pathForKey(shapeKey)
+        val pathData = QSTileIconShapes.pathForKey(QSTileIconShapes.sanitizeContainerKey(shapeKey))
         return TileIconShapePreviewDrawable(pathData, getThemeIconColor())
     }
 

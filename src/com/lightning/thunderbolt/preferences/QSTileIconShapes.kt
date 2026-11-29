@@ -192,9 +192,39 @@ object QSTileIconShapes {
 
     val ALL_KEYS: List<String> = PATH_BY_KEY.keys.toList()
 
+    private val CONTAINER_KEYS: Set<String> = setOf(
+        "circle",
+        "square",
+        "four_sided_cookie",
+        "seven_sided_cookie",
+        "arch",
+        "ios_rounded_square",
+        "meow",
+        "flower",
+        "heart",
+        "hexagon",
+        "leaf",
+        "cloudy",
+        "cylindrical",
+        "stretched",
+        "pebble",
+        "rice_balls",
+        "rounded_rect",
+        "squircle",
+        "tapered_rect",
+        "teardrop",
+        "vessel",
+        "rounded_hexagon",
+    )
+
     private val shapeCache = LinkedHashMap<String, Shape>()
 
     fun isKnownKey(key: String): Boolean = PATH_BY_KEY.containsKey(key)
+
+    fun isContainerKey(key: String): Boolean = key in CONTAINER_KEYS
+
+    fun sanitizeContainerKey(key: String?): String =
+        if (key != null && isContainerKey(key)) key else DEFAULT_KEY
 
     fun pathForKey(key: String): String =
         PATH_BY_KEY[key] ?: PATH_BY_KEY[DEFAULT_KEY]!!
